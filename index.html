@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Vibes Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #964B00;
+            --secondary-color: #F7F7F7;
+            --accent-color: #FFC107;
+            --font-family: 'Open Sans', sans-serif;
+            --heading-font-family: 'Merriweather', serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--secondary-color);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--heading-font-family);
+            color: var(--primary-color);
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .nav-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1rem;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?cafe');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero .rating {
+            margin-bottom: 1rem;
+        }
+        .hero .cta {
+            margin-top: 1rem;
+        }
+        .hero .cta button {
+            background-color: var(--accent-color);
+            color: #333;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 0.5rem;
+        }
+        .section {
+            padding: 4rem 2rem;
+        }
+        .section h2 {
+            margin-bottom: 1rem;
+        }
+        .about {
+            background-color: #fff;
+        }
+        .menu {
+            background-color: var(--secondary-color);
+        }
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .menu-item {
+            background-color: #fff;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+        }
+        .menu-item h3 {
+            margin-bottom: 0.5rem;
+        }
+        .booking-form {
+            background-color: #fff;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .booking-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .booking-form input, .booking-form select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+        }
+        .booking-form button[type="submit"] {
+            background-color: var(--accent-color);
+            color: #333;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .contact {
+            background-color: var(--secondary-color);
+        }
+        .contact-info {
+            margin-bottom: 1rem;
+        }
+        .contact-info a {
+            text-decoration: none;
+            color: #333;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background-color: #25D366;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <span>Chai Vibes Cafe</span>
+        <div>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <div>
+            <h1>Chai Vibes Cafe</h1>
+            <p>Tagline: Sipping on the good vibes</p>
+            <div class="rating">
+                <span>&#9733;&#9733;&#9733;&#9733;</span> 4.4/5 (248 reviews)
+            </div>
+            <div class="cta">
+                <button>Book a Table</button>
+                <button>View Menu</button>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="section about fade-in">
+        <h2>About Us</h2>
+        <p>Welcome to Chai Vibes Cafe, where we serve a wide range of teas, coffees, and delicious snacks in a cozy atmosphere.</p>
+    </section>
+    <section id="menu" class="section menu fade-in">
+        <h2>Our Menu</h2>
+        <div class="menu-items">
+            <div class="menu-item">
+                <h3>Masala Chai</h3>
+                <p>&#8377; 50</p>
+            </div>
+            <div class="menu-item">
+                <h3>Cappuccino</h3>
+                <p>&#8377; 120</p>
+            </div>
+            <div class="menu-item">
+                <h3>Veg Sandwich</h3>
+                <p>&#8377; 100</p>
+            </div>
+            <div class="menu-item">
+                <h3>Chocolate Brownie</h3>
+                <p>&#8377; 80</p>
+            </div>
+            <div class="menu-item">
+                <h3>English Breakfast Tea</h3>
+                <p>&#8377; 40</p>
+            </div>
+        </div>
+    </section>
+    <section id="booking" class="section booking fade-in">
+        <h2>Book a Table</h2>
+        <form class="booking-form" action="https://formspree.io/f/REPLACE_FORM_ID" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" required>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+            <label for="time">Time:</label>
+            <input type="time" id="time" name="time" required>
+            <label for="guests">Guests:</label>
+            <select id="guests" name="guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5+</option>
+            </select>
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="section contact fade-in">
+        <h2>Get in Touch</h2>
+        <div class="contact-info">
+            <p>Phone: +91 82850 40702</p>
+            <p>Address: Shop no. 1, V block, Block S, Sector 12, Noida, Uttar Pradesh 201301, India</p>
+        </div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.977934504936!2d77.3394918!3d28.5964206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCjDg7MDQuMyJOMw!5e0!3m2!1sen!2sin!4v1632132132132!5m2!1sen!2sin" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+    </section>
+    <a href="https://wa.me/918285040702" class="whatsapp-float">WhatsApp</a>
+    <footer class="footer">
+        &copy; 2023 Chai Vibes Cafe. All rights reserved.
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.5 });
+            fadeInElements.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
